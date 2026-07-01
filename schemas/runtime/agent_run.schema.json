@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/agent_run.schema.json",
+  "title": "APEX Runtime Agent Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_run_id",
+    "mission_id",
+    "task_id",
+    "provider_id",
+    "capability_required",
+    "state",
+    "risk_level",
+    "created_at",
+    "updated_at",
+    "event_refs",
+    "ledger_refs",
+    "artifact_refs",
+    "approval_refs",
+    "feedback_refs"
+  ],
+  "properties": {
+    "agent_run_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "provider_id": { "type": "string", "minLength": 1 },
+    "capability_required": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "created",
+        "queued",
+        "dispatched",
+        "running",
+        "reported",
+        "needs_review",
+        "accepted",
+        "rejected",
+        "failed",
+        "cancelled",
+        "archived"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "event_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "ledger_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "feedback_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/artifact_evidence.schema.json",
+  "title": "APEX Runtime Artifact And Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "mission_id",
+    "task_id",
+    "agent_run_id",
+    "artifact_type",
+    "path_or_ref",
+    "content_hash",
+    "created_by_provider",
+    "created_at",
+    "review_status",
+    "linked_event_ids",
+    "linked_knowledge_refs",
+    "linked_fossil_refs"
+  ],
+  "properties": {
+    "artifact_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "agent_run_id": { "type": "string", "minLength": 1 },
+    "artifact_type": {
+      "type": "string",
+      "enum": [
+        "report",
+        "patch",
+        "log",
+        "screenshot",
+        "design",
+        "checklist",
+        "test_output",
+        "security_finding",
+        "review_note",
+        "diff",
+        "runtime_summary",
+        "feedback_packet",
+        "evidence"
+      ]
+    },
+    "path_or_ref": { "type": "string", "minLength": 1 },
+    "content_hash": { "type": "string", "minLength": 1 },
+    "created_by_provider": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "review_status": {
+      "type": "string",
+      "enum": ["draft", "pending", "reviewed", "accepted", "rejected", "superseded", "archived"]
+    },
+    "linked_event_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "linked_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "linked_fossil_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

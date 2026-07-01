@@ -1,0 +1,17 @@
+{
+  "event_id": "event_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "task_id": "task_2026_0001",
+  "agent_run_id": "agent_run_2026_0001",
+  "event_type": "mission.received",
+  "event_status": "created",
+  "source": "apex-runtime-layer",
+  "payload": {
+    "message": "Runtime received the governed mission package."
+  },
+  "artifact_refs": [],
+  "evidence_refs": [],
+  "risk_signal": "high",
+  "requires_human_review": true,
+  "created_at": "2026-07-01T00:01:00Z"
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/ecology/knowledge_crystal_candidate.schema.json",
+  "title": "APEX Ecology Knowledge Crystal Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crystal_candidate_id",
+    "source_experience_refs",
+    "source_analysis_refs",
+    "source_fossil_refs",
+    "source_environment_snapshot_ids",
+    "proposed_crystal",
+    "crystal_type",
+    "stability_level",
+    "verification_status",
+    "governance_refs",
+    "representation_refs",
+    "human_review_required",
+    "review_status",
+    "created_at"
+  ],
+  "properties": {
+    "crystal_candidate_id": { "type": "string", "minLength": 1 },
+    "source_experience_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "source_analysis_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_fossil_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_environment_snapshot_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "proposed_crystal": { "type": "string", "minLength": 1 },
+    "crystal_type": {
+      "type": "string",
+      "enum": [
+        "architecture",
+        "runtime",
+        "security",
+        "ui_ux",
+        "legal",
+        "business",
+        "workflow",
+        "prompt",
+        "schema",
+        "testing",
+        "representation",
+        "unknown"
+      ]
+    },
+    "stability_level": {
+      "type": "string",
+      "enum": [
+        "experimental",
+        "provisional",
+        "stable",
+        "canonical_candidate"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "partially_verified",
+        "verified",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "governance_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "representation_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "human_review_required": { "type": "boolean" },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "reviewed",
+        "accepted",
+        "rejected",
+        "superseded",
+        "archived"
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

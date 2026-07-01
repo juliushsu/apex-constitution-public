@@ -1,0 +1,22 @@
+{
+  "ledger_entry_id": "ledger_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "task_id": "task_2026_0001",
+  "agent_run_id": "agent_run_2026_0001",
+  "event_id": "event_2026_0002",
+  "actor_type": "ai_agent",
+  "actor_id": "security_blue_team_ai",
+  "action_intent": "Review the Runtime boundary for unsafe Canonical Knowledge mutation paths.",
+  "action_scope": "Documentation and fixture review only.",
+  "inputs_used": [
+    "docs/runtime/001_apex_runtime_bridge_overview.md",
+    "fixtures/runtime/mission_package.example.json"
+  ],
+  "outputs_produced": ["artifact_2026_0001"],
+  "tool_or_provider": "Codex",
+  "risk_level": "high",
+  "human_approval_ref": "approval_2026_0001",
+  "result_status": "completed",
+  "redaction_status": "not_applicable",
+  "created_at": "2026-07-01T00:02:00Z"
+}

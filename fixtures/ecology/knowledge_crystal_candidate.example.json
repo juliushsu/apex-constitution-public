@@ -1,0 +1,16 @@
+{
+  "crystal_candidate_id": "crystal_candidate_2026_0001",
+  "source_experience_refs": ["obs_2026_0001", "event_2026_0008"],
+  "source_analysis_refs": ["feedback_2026_0001"],
+  "source_fossil_refs": ["fossil_candidate_2026_0001"],
+  "source_environment_snapshot_ids": ["envsnap_2026_0001"],
+  "proposed_crystal": "Runtime observation intake must preserve Experience before proposing adaptive self-improvement.",
+  "crystal_type": "runtime",
+  "stability_level": "provisional",
+  "verification_status": "partially_verified",
+  "governance_refs": ["docs/ecology/005_loop_engineering_philosophy.md", "docs/ecology/006_self_improvement_boundary.md"],
+  "representation_refs": ["docs/ecology/009_ecology_to_runtime_mapping.md"],
+  "human_review_required": true,
+  "review_status": "pending",
+  "created_at": "2026-07-01T09:10:00Z"
+}

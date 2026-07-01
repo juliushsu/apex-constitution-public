@@ -1,0 +1,14 @@
+{
+  "proposal_id": "knowledge_proposal_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "source_event_ids": ["event_2026_0002"],
+  "summary": "Clarify that Runtime feedback creates proposals, not direct Canonical Knowledge mutations.",
+  "proposed_canonical_knowledge_refs": ["docs/runtime/001_apex_runtime_bridge_overview.md"],
+  "proposed_change": "Add explicit policy language that Runtime output is reviewed by APEX before becoming Canonical Knowledge.",
+  "rationale": "The Runtime bridge must remain auditable and cannot own governance truth.",
+  "evidence_refs": ["artifact_2026_0001"],
+  "risk_level": "medium",
+  "requires_human_review": true,
+  "human_review_status": "pending_human_review",
+  "created_at": "2026-07-01T00:03:30Z"
+}

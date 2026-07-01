@@ -1,0 +1,41 @@
+{
+  "environment_snapshot_id": "envsnap_2026_0001",
+  "captured_at": "2026-07-01T09:00:00Z",
+  "project_id": "project_apex",
+  "domain_system": "apex_runtime_bridge",
+  "runtime_version": "future-runtime-0.1-draft",
+  "model_context": {
+    "primary_model_family": "engineering_agent",
+    "capability_notes": "Schema and document generation are available; autonomous production mutation is not allowed."
+  },
+  "tooling_context": {
+    "repository_mode": "private_canonical_repo",
+    "contract_validation": "planned",
+    "provider_cli_calls_allowed": false
+  },
+  "deployment_context": {
+    "deployment_state": "not_deployed",
+    "production_access": false
+  },
+  "legal_context": {
+    "known_constraints": ["No customer data in public export"],
+    "requires_review": false
+  },
+  "ethical_context": {
+    "human_accountability_required": true,
+    "notes": "High-risk governance changes require human approval."
+  },
+  "business_context": {
+    "phase": "Phase 0.F",
+    "priority": "Prepare future Runtime observation contracts"
+  },
+  "cost_context": {
+    "budget_sensitivity": "medium",
+    "cost_driver": "future telemetry and validation storage"
+  },
+  "security_context": {
+    "security_findings_visibility": "restricted_by_default",
+    "secrets_present": false
+  },
+  "notes": "Snapshot records the environment for converting ecology philosophy into future Runtime contracts."
+}

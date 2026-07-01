@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/ecology/environment_snapshot.schema.json",
+  "title": "APEX Ecology Environment Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "environment_snapshot_id",
+    "captured_at",
+    "project_id",
+    "domain_system",
+    "runtime_version",
+    "model_context",
+    "tooling_context",
+    "deployment_context",
+    "legal_context",
+    "ethical_context",
+    "business_context",
+    "cost_context",
+    "security_context",
+    "notes"
+  ],
+  "properties": {
+    "environment_snapshot_id": { "type": "string", "minLength": 1 },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "domain_system": { "type": "string", "minLength": 1 },
+    "runtime_version": { "type": "string", "minLength": 1 },
+    "model_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tooling_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "deployment_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "legal_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "ethical_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "business_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "cost_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "security_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "notes": { "type": "string" }
+  }
+}

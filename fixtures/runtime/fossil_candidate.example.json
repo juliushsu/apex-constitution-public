@@ -1,0 +1,18 @@
+{
+  "fossil_candidate_id": "fossil_candidate_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "source_event_ids": ["event_2026_0003"],
+  "original_idea": "Allow Runtime Layer to directly write Canonical Knowledge after successful agent review.",
+  "status": "rejected",
+  "reason_not_adopted": "Runtime owns execution state, while APEX owns Canonical Knowledge and approval policy.",
+  "historical_context": "Considered during Runtime Bridge schema canonicalization.",
+  "technical_limitation": "Direct mutation would bypass reviewable APEX knowledge evolution workflow.",
+  "legal_limitation": "No legal basis was established for automated policy mutation.",
+  "ethical_limitation": "Automated governance mutation would reduce accountable human oversight.",
+  "business_limitation": "Cross-project governance drift could increase operational risk.",
+  "future_reactivation_condition": "Reconsider only if APEX approves a constrained, audited, human-gated knowledge write protocol.",
+  "related_canonical_knowledge_refs": ["docs/architecture/010_governance_principles.md"],
+  "source_artifact_refs": ["artifact_2026_0001"],
+  "reviewed_by_human": false,
+  "created_at": "2026-07-01T00:04:30Z"
+}

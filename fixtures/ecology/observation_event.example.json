@@ -1,0 +1,16 @@
+{
+  "observation_id": "obs_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "task_id": "task_2026_0001",
+  "agent_run_id": "run_2026_0001",
+  "source": "runtime_contract_audit",
+  "observation_type": "runtime",
+  "observed_at": "2026-07-01T09:05:00Z",
+  "severity": "medium",
+  "summary": "Runtime needs a structured observation event before adaptive loop automation can be considered.",
+  "raw_event_refs": ["event_2026_0008"],
+  "artifact_refs": ["docs/ecology/005_loop_engineering_philosophy.md"],
+  "environment_snapshot_id": "envsnap_2026_0001",
+  "requires_analysis": true,
+  "requires_human_review": false
+}

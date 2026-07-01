@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/ecology/observation_event.schema.json",
+  "title": "APEX Ecology Observation Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "mission_id",
+    "task_id",
+    "agent_run_id",
+    "source",
+    "observation_type",
+    "observed_at",
+    "severity",
+    "summary",
+    "raw_event_refs",
+    "artifact_refs",
+    "environment_snapshot_id",
+    "requires_analysis",
+    "requires_human_review"
+  ],
+  "properties": {
+    "observation_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "agent_run_id": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "observation_type": {
+      "type": "string",
+      "enum": [
+        "runtime",
+        "agent",
+        "git",
+        "ci",
+        "deployment",
+        "ui",
+        "security",
+        "human_feedback",
+        "legal",
+        "business",
+        "representation",
+        "unknown"
+      ]
+    },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "severity": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "raw_event_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "environment_snapshot_id": { "type": "string", "minLength": 1 },
+    "requires_analysis": { "type": "boolean" },
+    "requires_human_review": { "type": "boolean" }
+  }
+}

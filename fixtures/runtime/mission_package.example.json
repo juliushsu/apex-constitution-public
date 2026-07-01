@@ -1,0 +1,25 @@
+{
+  "mission_id": "mission_2026_0001",
+  "project_id": "project_mirrorledge",
+  "domain_system": "MirrorLedge",
+  "mission_title": "Review Runtime permission boundary",
+  "mission_goal": "Evaluate permission boundary alignment without changing production systems.",
+  "capability_required": ["Security Capability", "Architecture Capability"],
+  "provider_candidates": ["Codex", "Human specialist"],
+  "governance_policy_refs": ["docs/runtime/001_apex_runtime_bridge_overview.md"],
+  "canonical_knowledge_refs": ["docs/architecture/002_layer_boundary_and_responsibility.md"],
+  "representation_requirements": ["developer", "human_manager"],
+  "security_review_required": true,
+  "human_approval_required": true,
+  "acceptance_criteria": [
+    "Findings are evidence-backed",
+    "No production system is touched",
+    "Runtime does not mutate Canonical Knowledge"
+  ],
+  "allowed_tools": ["local static review"],
+  "forbidden_actions": ["production database access", "deployment", "canonical knowledge mutation"],
+  "expected_artifacts": ["security finding report", "runtime boundary summary"],
+  "risk_level": "high",
+  "created_by": "APEX OS",
+  "created_at": "2026-07-01T00:00:00Z"
+}

@@ -1,0 +1,23 @@
+{
+  "improvement_proposal_id": "improvement_2026_0001",
+  "proposal_type": "test_coverage",
+  "source_observation_ids": ["obs_2026_0001"],
+  "source_feedback_ids": ["feedback_2026_0001"],
+  "source_crystal_candidate_ids": ["crystal_candidate_2026_0001"],
+  "summary": "Add future CI contract checks for ecology observation and improvement schemas.",
+  "current_problem": "Runtime contract tests cover runtime schemas, but ecology loop schemas are only newly drafted.",
+  "proposed_change": "Add schema validation tests for environment snapshots, observation events, crystal candidates, and self-improvement proposals in a future implementation phase.",
+  "expected_benefit": "Adaptive loop inputs become verifiable before Runtime or agent adapters consume them.",
+  "risk_level": "low",
+  "requires_human_approval": true,
+  "forbidden_auto_actions": [
+    "production_mutation",
+    "canonical_knowledge_direct_overwrite",
+    "db_migration_apply",
+    "public_export"
+  ],
+  "affected_components": ["contract_tests", "runtime_intake", "agent_adapter"],
+  "rollback_consideration": "Supersede the proposal if ecology schemas change before implementation.",
+  "review_status": "draft",
+  "created_at": "2026-07-01T09:15:00Z"
+}

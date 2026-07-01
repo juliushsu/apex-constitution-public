@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/fossil_candidate.schema.json",
+  "title": "APEX Runtime Knowledge Fossil Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fossil_candidate_id",
+    "mission_id",
+    "source_event_ids",
+    "original_idea",
+    "status",
+    "reason_not_adopted",
+    "historical_context",
+    "technical_limitation",
+    "legal_limitation",
+    "ethical_limitation",
+    "business_limitation",
+    "future_reactivation_condition",
+    "related_canonical_knowledge_refs",
+    "source_artifact_refs",
+    "reviewed_by_human",
+    "created_at"
+  ],
+  "properties": {
+    "fossil_candidate_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "source_event_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "original_idea": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "rejected",
+        "deferred",
+        "obsolete",
+        "speculative",
+        "superseded",
+        "reactivation_candidate"
+      ]
+    },
+    "reason_not_adopted": { "type": "string", "minLength": 1 },
+    "historical_context": { "type": "string", "minLength": 1 },
+    "technical_limitation": { "type": "string" },
+    "legal_limitation": { "type": "string" },
+    "ethical_limitation": { "type": "string" },
+    "business_limitation": { "type": "string" },
+    "future_reactivation_condition": { "type": "string", "minLength": 1 },
+    "related_canonical_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_artifact_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by_human": { "type": "boolean" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "request_id": "representation_refresh_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "representation_type": "human_manager",
+  "source_canonical_knowledge_refs": ["docs/runtime/001_apex_runtime_bridge_overview.md"],
+  "reason": "Runtime boundary language changed and the human dashboard should show Runtime feedback as proposal state, not accepted truth.",
+  "target_audience": "Human Gatekeeper and project manager",
+  "refresh_priority": "high",
+  "created_at": "2026-07-01T00:05:30Z"
+}

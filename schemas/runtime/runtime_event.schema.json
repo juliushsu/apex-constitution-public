@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/runtime_event.schema.json",
+  "title": "APEX Runtime Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "mission_id",
+    "task_id",
+    "agent_run_id",
+    "event_type",
+    "event_status",
+    "source",
+    "payload",
+    "artifact_refs",
+    "evidence_refs",
+    "risk_signal",
+    "requires_human_review",
+    "created_at"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string" },
+    "agent_run_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "mission.received",
+        "mission.accepted",
+        "mission.rejected",
+        "task.created",
+        "task.dispatched",
+        "agent.started",
+        "agent.reported",
+        "artifact.created",
+        "approval.requested",
+        "approval.granted",
+        "approval.rejected",
+        "feedback.sent_to_apex",
+        "knowledge.proposal_created",
+        "fossil.candidate_created",
+        "representation.refresh_requested",
+        "security.red_team_flagged",
+        "security.blue_team_reviewed",
+        "redaction.requested",
+        "redaction.applied",
+        "correction.created"
+      ]
+    },
+    "event_status": {
+      "type": "string",
+      "enum": ["created", "accepted", "rejected", "completed", "failed", "pending"]
+    },
+    "source": { "type": "string", "minLength": 1 },
+    "payload": { "type": "object" },
+    "artifact_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk_signal": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "requires_human_review": { "type": "boolean" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

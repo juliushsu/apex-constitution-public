@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/mission_package.schema.json",
+  "title": "APEX Runtime Mission Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mission_id",
+    "project_id",
+    "domain_system",
+    "mission_title",
+    "mission_goal",
+    "capability_required",
+    "provider_candidates",
+    "governance_policy_refs",
+    "canonical_knowledge_refs",
+    "representation_requirements",
+    "security_review_required",
+    "human_approval_required",
+    "acceptance_criteria",
+    "allowed_tools",
+    "forbidden_actions",
+    "expected_artifacts",
+    "risk_level",
+    "created_by",
+    "created_at"
+  ],
+  "properties": {
+    "mission_id": { "type": "string", "minLength": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "domain_system": { "type": "string", "minLength": 1 },
+    "mission_title": { "type": "string", "minLength": 1 },
+    "mission_goal": { "type": "string", "minLength": 1 },
+    "capability_required": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "provider_candidates": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "governance_policy_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "canonical_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "representation_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["machine", "developer", "human_manager", "executive"]
+      }
+    },
+    "security_review_required": { "type": "boolean" },
+    "human_approval_required": { "type": "boolean" },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "expected_artifacts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "created_by": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

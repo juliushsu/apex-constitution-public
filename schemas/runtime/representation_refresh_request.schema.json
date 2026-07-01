@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/representation_refresh_request.schema.json",
+  "title": "APEX Runtime Representation Refresh Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mission_id",
+    "representation_type",
+    "source_canonical_knowledge_refs",
+    "reason",
+    "target_audience",
+    "refresh_priority",
+    "created_at"
+  ],
+  "properties": {
+    "request_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "representation_type": {
+      "type": "string",
+      "enum": ["machine", "developer", "human_manager", "executive"]
+    },
+    "source_canonical_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "reason": { "type": "string", "minLength": 1 },
+    "target_audience": { "type": "string", "minLength": 1 },
+    "refresh_priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/execution_ledger.schema.json",
+  "title": "APEX Runtime Execution Ledger Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ledger_entry_id",
+    "mission_id",
+    "task_id",
+    "agent_run_id",
+    "event_id",
+    "actor_type",
+    "actor_id",
+    "action_intent",
+    "action_scope",
+    "inputs_used",
+    "outputs_produced",
+    "tool_or_provider",
+    "risk_level",
+    "human_approval_ref",
+    "result_status",
+    "redaction_status",
+    "created_at"
+  ],
+  "properties": {
+    "ledger_entry_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "agent_run_id": { "type": "string", "minLength": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "actor_type": {
+      "type": "string",
+      "enum": ["runtime", "ai_agent", "provider", "human", "system"]
+    },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "action_intent": { "type": "string", "minLength": 1 },
+    "action_scope": { "type": "string", "minLength": 1 },
+    "inputs_used": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "outputs_produced": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tool_or_provider": { "type": "string", "minLength": 1 },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "human_approval_ref": { "type": "string" },
+    "result_status": {
+      "type": "string",
+      "enum": ["completed", "failed", "rejected", "cancelled", "pending"]
+    },
+    "redaction_status": {
+      "type": "string",
+      "enum": ["not_applicable", "redacted", "pending_review"]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

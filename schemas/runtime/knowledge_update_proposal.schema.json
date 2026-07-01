@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/knowledge_update_proposal.schema.json",
+  "title": "APEX Runtime Knowledge Update Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "mission_id",
+    "source_event_ids",
+    "summary",
+    "proposed_canonical_knowledge_refs",
+    "proposed_change",
+    "rationale",
+    "evidence_refs",
+    "risk_level",
+    "requires_human_review",
+    "human_review_status",
+    "created_at"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "source_event_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "proposed_canonical_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "proposed_change": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "requires_human_review": { "type": "boolean" },
+    "human_review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_human_review",
+        "approved",
+        "rejected",
+        "needs_revision",
+        "expired",
+        "superseded"
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

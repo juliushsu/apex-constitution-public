@@ -1,0 +1,16 @@
+{
+  "agent_run_id": "agent_run_2026_0001",
+  "mission_id": "mission_2026_0001",
+  "task_id": "task_2026_0001",
+  "provider_id": "codex",
+  "capability_required": ["Security Capability", "Architecture Capability"],
+  "state": "reported",
+  "risk_level": "high",
+  "created_at": "2026-07-01T00:01:30Z",
+  "updated_at": "2026-07-01T00:03:30Z",
+  "event_refs": ["event_2026_0001", "event_2026_0002"],
+  "ledger_refs": ["ledger_2026_0001"],
+  "artifact_refs": ["artifact_2026_0001"],
+  "approval_refs": ["approval_2026_0001"],
+  "feedback_refs": ["feedback_2026_0001"]
+}

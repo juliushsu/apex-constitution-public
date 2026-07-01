@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/human_approval.schema.json",
+  "title": "APEX Runtime Human Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_id",
+    "mission_id",
+    "task_id",
+    "agent_run_id",
+    "requested_by",
+    "approval_reason",
+    "risk_level",
+    "state",
+    "decision",
+    "decision_rationale",
+    "evidence_refs",
+    "created_at",
+    "decided_at",
+    "expires_at"
+  ],
+  "properties": {
+    "approval_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string" },
+    "agent_run_id": { "type": "string" },
+    "requested_by": { "type": "string", "minLength": 1 },
+    "approval_reason": { "type": "string", "minLength": 1 },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_human_review",
+        "approved",
+        "rejected",
+        "needs_revision",
+        "expired",
+        "superseded"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["none", "approved", "rejected", "needs_revision"]
+    },
+    "decision_rationale": { "type": "string" },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" }
+  }
+}

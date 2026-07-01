@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/ecology/self_improvement_proposal.schema.json",
+  "title": "APEX Ecology Self Improvement Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "improvement_proposal_id",
+    "proposal_type",
+    "source_observation_ids",
+    "source_feedback_ids",
+    "source_crystal_candidate_ids",
+    "summary",
+    "current_problem",
+    "proposed_change",
+    "expected_benefit",
+    "risk_level",
+    "requires_human_approval",
+    "forbidden_auto_actions",
+    "affected_components",
+    "rollback_consideration",
+    "review_status",
+    "created_at"
+  ],
+  "properties": {
+    "improvement_proposal_id": { "type": "string", "minLength": 1 },
+    "proposal_type": {
+      "type": "string",
+      "enum": [
+        "workflow",
+        "prompt",
+        "schema",
+        "representation",
+        "test_coverage",
+        "runtime_policy",
+        "agent_adapter",
+        "security_policy",
+        "fossil_reactivation",
+        "dashboard",
+        "unknown"
+      ]
+    },
+    "source_observation_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_feedback_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_crystal_candidate_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "current_problem": { "type": "string", "minLength": 1 },
+    "proposed_change": { "type": "string", "minLength": 1 },
+    "expected_benefit": { "type": "string", "minLength": 1 },
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "requires_human_approval": { "type": "boolean" },
+    "forbidden_auto_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "production_mutation",
+          "canonical_knowledge_direct_overwrite",
+          "security_policy_weakening",
+          "permission_change",
+          "db_migration_apply",
+          "public_export",
+          "destructive_redaction",
+          "owner_only_governance_change"
+        ]
+      },
+      "minItems": 1
+    },
+    "affected_components": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rollback_consideration": { "type": "string", "minLength": 1 },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "reviewed",
+        "accepted",
+        "rejected",
+        "superseded",
+        "archived"
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

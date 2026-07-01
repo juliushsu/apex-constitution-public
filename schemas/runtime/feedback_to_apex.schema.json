@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apex.local/schemas/runtime/feedback_to_apex.schema.json",
+  "title": "APEX Runtime Feedback To APEX",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feedback_id",
+    "mission_id",
+    "source_runtime_id",
+    "feedback_type",
+    "summary",
+    "evidence_refs",
+    "suggested_action",
+    "canonical_update_candidate",
+    "fossil_candidate",
+    "representation_update_needed",
+    "risk_assessment",
+    "human_review_status",
+    "created_at"
+  ],
+  "properties": {
+    "feedback_id": { "type": "string", "minLength": 1 },
+    "mission_id": { "type": "string", "minLength": 1 },
+    "source_runtime_id": { "type": "string", "minLength": 1 },
+    "feedback_type": {
+      "type": "string",
+      "enum": [
+        "execution_summary",
+        "risk_signal",
+        "knowledge_update_proposal",
+        "fossil_candidate",
+        "representation_refresh_request",
+        "human_approval_request",
+        "approval_result",
+        "no_op"
+      ]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "suggested_action": { "type": "string", "minLength": 1 },
+    "canonical_update_candidate": { "type": "string" },
+    "fossil_candidate": { "type": "string" },
+    "representation_update_needed": { "type": "boolean" },
+    "risk_assessment": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "human_review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_human_review",
+        "approved",
+        "rejected",
+        "needs_revision",
+        "expired",
+        "superseded"
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

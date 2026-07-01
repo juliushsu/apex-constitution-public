@@ -1,0 +1,26 @@
+{
+  "task_id": "task_20260701_0001",
+  "mission_id": "msn_20260701_0001",
+  "parent_task_id": "",
+  "task_title": "Validate Runtime mission intake contract",
+  "task_goal": "Confirm the mission intake payload can be validated without code, DB, migration, deployment, or provider calls.",
+  "task_type": "contract_validation",
+  "capability_required": ["architecture", "testing"],
+  "assigned_provider": "prov_codex",
+  "task_status": "needs_review",
+  "priority": "high",
+  "risk_level": "medium",
+  "allowed_tools": ["local_schema_review", "fixture_validation"],
+  "forbidden_actions": ["database_migration", "deployment", "provider_cli_call", "canonical_knowledge_mutation"],
+  "input_refs": [
+    "msn_20260701_0001",
+    "schemas/runtime/mission_package.schema.json",
+    "fixtures/runtime/mission_package.example.json"
+  ],
+  "output_artifact_refs": ["art_20260701_0001"],
+  "depends_on_task_ids": [],
+  "requires_human_approval": true,
+  "approval_id": "appr_20260701_0001",
+  "created_at": "2026-07-01T00:06:00Z",
+  "updated_at": "2026-07-01T00:07:00Z"
+}
